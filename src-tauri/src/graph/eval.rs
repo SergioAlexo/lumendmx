@@ -763,16 +763,26 @@ mod tests {
         assert_eq!(press(&mut rig, 4), 4.0, "White");
         assert_eq!(press(&mut rig, 0), 0.0, "back to Red");
 
-        // The Hue pad picks the sixth colour and turns it 1/12 per press.
-        let hue = |rig: &Rig| rig.runtime.preview()["hue_turn"][0][0];
-        assert_eq!(press(&mut rig, 5), 5.0, "Hue picks the hue colour");
-        assert!((hue(&rig) - 1.0 / 12.0).abs() < 1e-6);
-        press(&mut rig, 5);
-        assert!((hue(&rig) - 2.0 / 12.0).abs() < 1e-6, "each press turns it on");
-        assert_eq!(press(&mut rig, 3), 3.0, "Blue again");
-        assert!((hue(&rig) - 2.0 / 12.0).abs() < 1e-6, "the hue is remembered meanwhile");
-        assert_eq!(press(&mut rig, 5), 5.0);
-        assert!((hue(&rig) - 3.0 / 12.0).abs() < 1e-6);
+        // Hue: a toggle Button (a press flips its control between 1 and 0,
+        // see engine/midi.rs) - on: full intensity, colour cycling.
+        let hue_on = |rig: &Rig| rig.layers.get("graph-out-hue_out").is_some_and(|(_, l)| !l.values.is_empty());
+        let hue = |rig: &Rig| rig.runtime.preview()["hue_colour"][0];
+        index(&mut rig);
+        assert!(!hue_on(&rig), "Hue starts off");
+        rig.controls.insert("hue_btn".into(), 1.0);
+        index(&mut rig);
+        assert!(hue_on(&rig), "on");
+        let intensity = rig.layers["graph-out-hue_out"].1.values.values().copied().fold(0.0f32, f32::max);
+        assert_eq!(intensity, 255.0, "at full");
+        let before = hue(&rig);
+        for _ in 0..20 {
+            index(&mut rig);
+        }
+        assert!(hue_on(&rig));
+        assert_ne!(hue(&rig), before, "the colour keeps changing while on");
+        rig.controls.insert("hue_btn".into(), 0.0);
+        index(&mut rig);
+        assert!(!hue_on(&rig), "off");
 
         // Red MAX and Green MAX send their output only while held, like White MAX.
         for name in ["red", "green", "white"] {
