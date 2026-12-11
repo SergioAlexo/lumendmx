@@ -1,0 +1,1714 @@
+{
+  "schemaVersion": 9,
+  "id": "3a74c337-aac4-42fa-ae2d-c4b8064ec9b6",
+  "name": "Untitled Show (Nov 15)",
+  "createdAt": "2026-10-20T20:53:20.090979+00:00",
+  "modifiedAt": "2026-11-16T03:05:22.213464+00:00",
+  "universes": [
+    {
+      "id": 1,
+      "name": "Universe 1",
+      "driver": {
+        "kind": "ftdi",
+        "port": "COM9",
+        "rateHz": 30
+      }
+    }
+  ],
+  "patch": [
+    {
+      "id": "990cb647-a904-4335-a70c-c4d5f057d726",
+      "fixtureId": "generic-6color-par",
+      "modeIndex": 1,
+      "address": 1,
+      "name": "6-Color LED Par (RGBWAU) 1",
+      "universe": 1,
+      "fixtureNumber": 1,
+      "invertPan": false,
+      "invertTilt": false,
+      "swapPanTilt": false
+    },
+    {
+      "id": "c1275910-28f1-4f69-918b-4b58b906d015",
+      "fixtureId": "generic-6color-par",
+      "modeIndex": 1,
+      "address": 11,
+      "name": "6-Color LED Par (RGBWAU) 2",
+      "universe": 1,
+      "fixtureNumber": 2,
+      "invertPan": false,
+      "invertTilt": false,
+      "swapPanTilt": false
+    },
+    {
+      "id": "22f4a608-5d92-44ca-bb29-dc741fe21cbe",
+      "fixtureId": "generic-6color-par",
+      "modeIndex": 1,
+      "address": 21,
+      "name": "6-Color LED Par (RGBWAU) 3",
+      "universe": 1,
+      "fixtureNumber": 3,
+      "invertPan": false,
+      "invertTilt": false,
+      "swapPanTilt": false
+    },
+    {
+      "id": "868a1ba4-51ef-40e9-a5ce-e55e657f072e",
+      "fixtureId": "generic-6color-par",
+      "modeIndex": 1,
+      "address": 31,
+      "name": "6-Color LED Par (RGBWAU) 4",
+      "universe": 1,
+      "fixtureNumber": 4,
+      "invertPan": false,
+      "invertTilt": false,
+      "swapPanTilt": false
+    }
+  ],
+  "settings": {
+    "outputRateHz": 30,
+    "defaultFadeMs": 0,
+    "beatOffsetMs": -400.0
+  },
+  "groups": [
+    {
+      "id": 1,
+      "name": "All",
+      "fixtureNumbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "fan",
+        "kind": "fan",
+        "position": {
+          "x": 515.67444,
+          "y": -278.26016
+        },
+        "params": {
+          "blocks": 0.0,
+          "groups": 0.0,
+          "spread": 1.0,
+          "wings": 0.0
+        },
+        "frame": "n12"
+      },
+      {
+        "id": "chase",
+        "kind": "lfo",
+        "position": {
+          "x": 788.5833,
+          "y": -286.97482
+        },
+        "params": {
+          "curve": "0:0, 0.405:0, 0.412:1, 0.615:1, 0.621:0",
+          "curveMode": "smooth",
+          "exposed": "{\"out:value\":\"Intensity\"}",
+          "rate": 0.25,
+          "unit": "beats",
+          "waveform": "square",
+          "width": 25.0
+        },
+        "frame": "n12"
+      },
+      {
+        "id": "n12",
+        "kind": "frame",
+        "position": {
+          "x": -1.3372893,
+          "y": -531.60223
+        },
+        "params": {
+          "collapsed": false,
+          "color": "green",
+          "height": 487.0,
+          "label": "Chase",
+          "width": 1326.0
+        },
+        "frame": null
+      },
+      {
+        "id": "n18",
+        "kind": "output",
+        "position": {
+          "x": 1078.3584,
+          "y": -406.3699
+        },
+        "params": {
+          "exposed": "{\"in:color\":\"Color\"}",
+          "group": 1.0,
+          "attributes": "amber"
+        },
+        "frame": "n12"
+      },
+      {
+        "id": "n27",
+        "kind": "frame",
+        "position": {
+          "x": 1150.4777,
+          "y": -37.46055
+        },
+        "params": {
+          "color": "purple",
+          "height": 386.0,
+          "label": "Strobe",
+          "width": 1041.0
+        },
+        "frame": null
+      },
+      {
+        "id": "n28",
+        "kind": "output",
+        "position": {
+          "x": 1914.1082,
+          "y": -2.185894
+        },
+        "params": {
+          "group": 1.0
+        },
+        "frame": "n27"
+      },
+      {
+        "id": "n31",
+        "kind": "button",
+        "position": {
+          "x": 801.40234,
+          "y": -492.0707
+        },
+        "params": {
+          "color": "#ff40ff",
+          "label": "Chase",
+          "midi": "note",
+          "midiChannel": 2.0,
+          "midiNumber": 43.0,
+          "mode": "toggle",
+          "panelH": 56.0,
+          "panelW": 112.0,
+          "panelX": 448.0,
+          "panelY": 32.0
+        },
+        "frame": "n12"
+      },
+      {
+        "id": "n32",
+        "kind": "frame",
+        "position": {
+          "x": 1437.1504,
+          "y": -559.9951
+        },
+        "params": {
+          "color": "blue",
+          "height": 514.0,
+          "label": "Pairs",
+          "width": 980.0
+        },
+        "frame": null
+      },
+      {
+        "id": "n34",
+        "kind": "output",
+        "position": {
+          "x": 2188.2366,
+          "y": -441.68076
+        },
+        "params": {
+          "exposed": "{\"in:color\":\"Color\"}",
+          "group": 1.0,
+          "attributes": "amber"
+        },
+        "frame": "n32"
+      },
+      {
+        "id": "n37",
+        "kind": "button",
+        "position": {
+          "x": 1923.651,
+          "y": -513.83875
+        },
+        "params": {
+          "color": "#ff6251",
+          "label": "PAIRS",
+          "midi": "note",
+          "midiChannel": 2.0,
+          "midiNumber": 42.0,
+          "mode": "toggle",
+          "panelH": 56.0,
+          "panelW": 104.0,
+          "panelX": 328.0,
+          "panelY": 32.0
+        },
+        "frame": "n32"
+      },
+      {
+        "id": "n38",
+        "kind": "lfo",
+        "position": {
+          "x": 1697.2894,
+          "y": -372.40192
+        },
+        "params": {
+          "rate": 0.5,
+          "unit": "beats",
+          "waveform": "square",
+          "width": 25.0
+        },
+        "frame": "n32"
+      },
+      {
+        "id": "n41",
+        "kind": "fan",
+        "position": {
+          "x": 1452.328,
+          "y": -358.24252
+        },
+        "params": {
+          "blocks": 0.0,
+          "groups": 2.0,
+          "wings": 0.0
+        },
+        "frame": "n32"
+      },
+      {
+        "id": "n51",
+        "kind": "mapRange",
+        "position": {
+          "x": 264.23862,
+          "y": -278.6177
+        },
+        "params": {
+          "clamp": true,
+          "toMin": -1.0
+        },
+        "frame": "n12"
+      },
+      {
+        "id": "n60",
+        "kind": "button",
+        "position": {
+          "x": 17.120626,
+          "y": -261.26993
+        },
+        "params": {
+          "color": "#ff40ff",
+          "label": "CHS REV",
+          "midi": "none",
+          "midiChannel": 10.0,
+          "midiNumber": 44.0,
+          "mode": "toggle",
+          "panelGroup": "Bs",
+          "panelH": 64.0,
+          "panelW": 96.0,
+          "panelX": 32.0,
+          "panelY": 392.0
+        },
+        "frame": "n12"
+      },
+      {
+        "id": "n81",
+        "kind": "frame",
+        "position": {
+          "x": -845.8275,
+          "y": -1496.919
+        },
+        "params": {
+          "color": "gray",
+          "height": 470.0,
+          "label": "Random white flash",
+          "width": 1100.0
+        },
+        "frame": null
+      },
+      {
+        "id": "n82",
+        "kind": "lfo",
+        "position": {
+          "x": -815.93304,
+          "y": -1396.919
+        },
+        "params": {
+          "rate": 2.0,
+          "unit": "beats",
+          "waveform": "square",
+          "width": 50.0
+        },
+        "frame": "n81"
+      },
+      {
+        "id": "n83",
+        "kind": "random",
+        "position": {
+          "x": -605.933,
+          "y": -1396.919
+        },
+        "params": {
+          "seed": 1.0
+        },
+        "frame": "n81"
+      },
+      {
+        "id": "n84",
+        "kind": "compare",
+        "position": {
+          "x": -395.933,
+          "y": -1396.919
+        },
+        "params": {
+          "b": 0.7,
+          "op": "greater"
+        },
+        "frame": "n81"
+      },
+      {
+        "id": "n85",
+        "kind": "envelope",
+        "position": {
+          "x": -185.933,
+          "y": -1396.919
+        },
+        "params": {
+          "attack": 5.0,
+          "decay": 180.0
+        },
+        "frame": "n81"
+      },
+      {
+        "id": "n86",
+        "kind": "random",
+        "position": {
+          "x": -605.933,
+          "y": -1246.919
+        },
+        "params": {
+          "seed": 7.0
+        },
+        "frame": "n81"
+      },
+      {
+        "id": "n87",
+        "kind": "mapRange",
+        "position": {
+          "x": -395.933,
+          "y": -1246.919
+        },
+        "params": {
+          "clamp": true,
+          "fromMax": 1.0,
+          "fromMin": 0.0,
+          "toMax": 1.0,
+          "toMin": 0.5
+        },
+        "frame": "n81"
+      },
+      {
+        "id": "n88",
+        "kind": "math",
+        "position": {
+          "x": -185.933,
+          "y": -1246.919
+        },
+        "params": {
+          "op": "multiply"
+        },
+        "frame": "n81"
+      },
+      {
+        "id": "n90",
+        "kind": "compare",
+        "position": {
+          "x": 24.066988,
+          "y": -1396.919
+        },
+        "params": {
+          "b": 0.01,
+          "op": "greater"
+        },
+        "frame": "n81"
+      },
+      {
+        "id": "n91",
+        "kind": "button",
+        "position": {
+          "x": -815.93304,
+          "y": -1246.919
+        },
+        "params": {
+          "label": "Rnd flash",
+          "midi": "note",
+          "midiChannel": 2.0,
+          "midiNumber": 49.0,
+          "mode": "toggle",
+          "panelH": 56.0,
+          "panelW": 144.0,
+          "panelX": 744.0,
+          "panelY": 32.0
+        },
+        "frame": "n81"
+      },
+      {
+        "id": "n92",
+        "kind": "math",
+        "position": {
+          "x": 24.066988,
+          "y": -1246.919
+        },
+        "params": {
+          "op": "multiply"
+        },
+        "frame": "n81"
+      },
+      {
+        "id": "n93",
+        "kind": "output",
+        "position": {
+          "x": 24.066988,
+          "y": -1116.919
+        },
+        "params": {
+          "group": 1.0,
+          "priority": 20.0
+        },
+        "frame": "n81"
+      },
+      {
+        "id": "n99",
+        "kind": "frame",
+        "position": {
+          "x": 1116.6957,
+          "y": -1938.422
+        },
+        "params": {
+          "color": "gray",
+          "height": 541.0,
+          "label": "Beat flash",
+          "width": 1153.0
+        },
+        "frame": null
+      },
+      {
+        "id": "n102",
+        "kind": "compare",
+        "position": {
+          "x": 1716.0176,
+          "y": -1884.642
+        },
+        "params": {
+          "b": 0.01,
+          "op": "greater"
+        },
+        "frame": "n99"
+      },
+      {
+        "id": "n103",
+        "kind": "button",
+        "position": {
+          "x": 1167.6436,
+          "y": -1705.2522
+        },
+        "params": {
+          "label": "Beat flash",
+          "midi": "note",
+          "midiChannel": 2.0,
+          "midiNumber": 50.0,
+          "mode": "toggle",
+          "panelH": 56.0,
+          "panelW": 136.0,
+          "panelX": 904.0,
+          "panelY": 32.0
+        },
+        "frame": "n99"
+      },
+      {
+        "id": "n105",
+        "kind": "math",
+        "position": {
+          "x": 1677.167,
+          "y": -1673.6556
+        },
+        "params": {
+          "op": "multiply"
+        },
+        "frame": "n99"
+      },
+      {
+        "id": "n106",
+        "kind": "output",
+        "position": {
+          "x": 2007.9136,
+          "y": -1864.7755
+        },
+        "params": {
+          "exposed": "{\"in:color\":\"Color\"}",
+          "group": 1.0,
+          "priority": 20.0,
+          "attributes": "amber"
+        },
+        "frame": "n99"
+      },
+      {
+        "id": "n107",
+        "kind": "number",
+        "position": {
+          "x": 1584.1938,
+          "y": 106.74201
+        },
+        "params": {},
+        "frame": "n27"
+      },
+      {
+        "id": "n108",
+        "kind": "button",
+        "position": {
+          "x": 1270.7598,
+          "y": 43.84398
+        },
+        "params": {
+          "label": "Strobe",
+          "midi": "note",
+          "midiChannel": 2.0,
+          "midiNumber": 36.0,
+          "panelH": 72.0,
+          "panelW": 112.0,
+          "panelX": 24.0,
+          "panelY": 24.0
+        },
+        "frame": "n27"
+      },
+      {
+        "id": "n109",
+        "kind": "frame",
+        "position": {
+          "x": 321.1822,
+          "y": -1086.6937
+        },
+        "params": {
+          "color": "purple",
+          "height": 470.0,
+          "label": "Strobe the rest",
+          "width": 1100.0
+        },
+        "frame": null
+      },
+      {
+        "id": "n110",
+        "kind": "compare",
+        "position": {
+          "x": 353.1822,
+          "y": -1004.58813
+        },
+        "params": {
+          "b": 0.5,
+          "op": "less"
+        },
+        "frame": "n109"
+      },
+      {
+        "id": "n111",
+        "kind": "button",
+        "position": {
+          "x": 353.1822,
+          "y": -874.58813
+        },
+        "params": {
+          "label": "Strobe rest",
+          "midi": "note",
+          "midiChannel": 2.0,
+          "midiNumber": 48.0,
+          "mode": "toggle",
+          "panelH": 56.0,
+          "panelW": 152.0,
+          "panelX": 576.0,
+          "panelY": 32.0
+        },
+        "frame": "n109"
+      },
+      {
+        "id": "n112",
+        "kind": "math",
+        "position": {
+          "x": 573.1821,
+          "y": -1004.58813
+        },
+        "params": {
+          "op": "multiply"
+        },
+        "frame": "n109"
+      },
+      {
+        "id": "n113",
+        "kind": "number",
+        "position": {
+          "x": 573.1821,
+          "y": -874.58813
+        },
+        "params": {
+          "value": 1.0
+        },
+        "frame": "n109"
+      },
+      {
+        "id": "n114",
+        "kind": "number",
+        "position": {
+          "x": 793.18225,
+          "y": -874.58813
+        },
+        "params": {
+          "value": 1.0
+        },
+        "frame": "n109"
+      },
+      {
+        "id": "n116",
+        "kind": "output",
+        "position": {
+          "x": 1053.1823,
+          "y": -934.58813
+        },
+        "params": {
+          "exposed": "{\"in:color\":\"Color\"}",
+          "group": 1.0,
+          "priority": 20.0,
+          "attributes": "amber"
+        },
+        "frame": "n109"
+      },
+      {
+        "id": "n117",
+        "kind": "number",
+        "position": {
+          "x": 1977.1342,
+          "y": 632.80084
+        },
+        "params": {
+          "exposed": "{\"out:value\":\"Intensity\"}",
+          "value": 1.0
+        },
+        "frame": null
+      },
+      {
+        "id": "n120",
+        "kind": "output",
+        "position": {
+          "x": 2348.7239,
+          "y": 569.1122
+        },
+        "params": {
+          "group": 1.0,
+          "priority": 30.0
+        },
+        "frame": null
+      },
+      {
+        "id": "n121",
+        "kind": "button",
+        "position": {
+          "x": 1974.6984,
+          "y": 464.6966
+        },
+        "params": {
+          "label": "Wite MAX",
+          "midi": "note",
+          "midiChannel": 2.0,
+          "midiNumber": 37.0,
+          "mode": "flash",
+          "panelH": 72.0,
+          "panelW": 96.0,
+          "panelX": 160.0,
+          "panelY": 24.0
+        },
+        "frame": null
+      },
+      {
+        "id": "n122",
+        "kind": "lfo",
+        "position": {
+          "x": 1438.0,
+          "y": -1878.0
+        },
+        "params": {
+          "curve": "0:0, 0:1, 0.231:0.959, 0.451:0.363, 0.686:0, 0.948:0.259, 1:1",
+          "rate": 0.5,
+          "unit": "beats",
+          "waveform": "pulse"
+        },
+        "frame": "n99"
+      },
+      {
+        "id": "n127",
+        "kind": "rgb",
+        "position": {
+          "x": -185.933,
+          "y": -1116.919
+        },
+        "params": {
+          "r": 0.0157,
+          "g": 0.2,
+          "b": 1.0
+        },
+        "frame": "n81"
+      },
+      {
+        "id": "n131",
+        "kind": "rgb",
+        "position": {
+          "x": 1984.9972,
+          "y": 741.1037
+        },
+        "params": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0
+        },
+        "frame": null
+      },
+      {
+        "id": "n132",
+        "kind": "frame",
+        "position": {
+          "x": -2300.0,
+          "y": -300.0
+        },
+        "params": {
+          "color": "blue",
+          "height": 858.0,
+          "label": "Color select",
+          "width": 1500.0
+        },
+        "frame": null
+      },
+      {
+        "id": "n134",
+        "kind": "rgb",
+        "position": {
+          "x": -2030.0,
+          "y": -220.0
+        },
+        "params": {
+          "r": 1.0,
+          "g": 0.0,
+          "b": 0.0
+        },
+        "frame": "n132"
+      },
+      {
+        "id": "n135",
+        "kind": "rgb",
+        "position": {
+          "x": -1800.0,
+          "y": -220.0
+        },
+        "params": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0
+        },
+        "frame": "n132"
+      },
+      {
+        "id": "n136",
+        "kind": "rgb",
+        "position": {
+          "x": -1570.0,
+          "y": -220.0
+        },
+        "params": {
+          "r": 0.6,
+          "g": 0.1607843137254902,
+          "b": 0.7411764705882353
+        },
+        "frame": "n132"
+      },
+      {
+        "id": "n137",
+        "kind": "rgb",
+        "position": {
+          "x": -1340.0,
+          "y": -220.0
+        },
+        "params": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 1.0
+        },
+        "frame": "n132"
+      },
+      {
+        "id": "n138",
+        "kind": "rgb",
+        "position": {
+          "x": -1110.0,
+          "y": -220.0
+        },
+        "params": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0
+        },
+        "frame": "n132"
+      },
+      {
+        "id": "n150",
+        "kind": "switch",
+        "position": {
+          "x": -1574.0292,
+          "y": 146.91736
+        },
+        "params": {
+          "channels": 1.0,
+          "count": 5.0,
+          "exposed": "{\"out:value\":\"Value\"}",
+          "type": "color"
+        },
+        "frame": "n132"
+      },
+      {
+        "id": "amber_sw",
+        "kind": "switch",
+        "position": {
+          "x": -1574.0292,
+          "y": 406.91736000000003
+        },
+        "params": {
+          "count": 5.0,
+          "type": "number",
+          "in1": 1.0
+        }
+      },
+      {
+        "id": "sel_frame",
+        "kind": "frame",
+        "position": {
+          "x": -2300.0,
+          "y": 600.0
+        },
+        "params": {
+          "color": "blue",
+          "label": "Color pads: last pad pressed picks",
+          "width": 1300.0,
+          "height": 870.0
+        }
+      },
+      {
+        "id": "sel_btn0",
+        "kind": "button",
+        "position": {
+          "x": -2270.0,
+          "y": 660.0
+        },
+        "params": {
+          "label": "Red",
+          "mode": "flash",
+          "midi": "note",
+          "midiChannel": 1.0,
+          "midiNumber": 48.0
+        }
+      },
+      {
+        "id": "sel_any0",
+        "kind": "any",
+        "position": {
+          "x": -2020.0,
+          "y": 660.0
+        },
+        "params": {
+          "count": 5.0
+        }
+      },
+      {
+        "id": "sel_cnt0",
+        "kind": "counter",
+        "position": {
+          "x": -1770.0,
+          "y": 660.0
+        },
+        "params": {
+          "steps": 64.0
+        }
+      },
+      {
+        "id": "sel_on0",
+        "kind": "compare",
+        "position": {
+          "x": -1520.0,
+          "y": 660.0
+        },
+        "params": {
+          "op": "greater",
+          "b": 0.5
+        }
+      },
+      {
+        "id": "sel_btn1",
+        "kind": "button",
+        "position": {
+          "x": -2270.0,
+          "y": 810.0
+        },
+        "params": {
+          "label": "Amber",
+          "mode": "flash",
+          "midi": "note",
+          "midiChannel": 1.0,
+          "midiNumber": 50.0
+        }
+      },
+      {
+        "id": "sel_any1",
+        "kind": "any",
+        "position": {
+          "x": -2020.0,
+          "y": 810.0
+        },
+        "params": {
+          "count": 5.0
+        }
+      },
+      {
+        "id": "sel_cnt1",
+        "kind": "counter",
+        "position": {
+          "x": -1770.0,
+          "y": 810.0
+        },
+        "params": {
+          "steps": 64.0
+        }
+      },
+      {
+        "id": "sel_on1",
+        "kind": "compare",
+        "position": {
+          "x": -1520.0,
+          "y": 810.0
+        },
+        "params": {
+          "op": "greater",
+          "b": 0.5
+        }
+      },
+      {
+        "id": "sel_btn2",
+        "kind": "button",
+        "position": {
+          "x": -2270.0,
+          "y": 960.0
+        },
+        "params": {
+          "label": "Violet",
+          "mode": "flash",
+          "midi": "note",
+          "midiChannel": 1.0,
+          "midiNumber": 52.0
+        }
+      },
+      {
+        "id": "sel_any2",
+        "kind": "any",
+        "position": {
+          "x": -2020.0,
+          "y": 960.0
+        },
+        "params": {
+          "count": 5.0
+        }
+      },
+      {
+        "id": "sel_cnt2",
+        "kind": "counter",
+        "position": {
+          "x": -1770.0,
+          "y": 960.0
+        },
+        "params": {
+          "steps": 64.0
+        }
+      },
+      {
+        "id": "sel_on2",
+        "kind": "compare",
+        "position": {
+          "x": -1520.0,
+          "y": 960.0
+        },
+        "params": {
+          "op": "greater",
+          "b": 0.5
+        }
+      },
+      {
+        "id": "sel_btn3",
+        "kind": "button",
+        "position": {
+          "x": -2270.0,
+          "y": 1110.0
+        },
+        "params": {
+          "label": "Blue",
+          "mode": "flash",
+          "midi": "note",
+          "midiChannel": 1.0,
+          "midiNumber": 53.0
+        }
+      },
+      {
+        "id": "sel_any3",
+        "kind": "any",
+        "position": {
+          "x": -2020.0,
+          "y": 1110.0
+        },
+        "params": {
+          "count": 5.0
+        }
+      },
+      {
+        "id": "sel_cnt3",
+        "kind": "counter",
+        "position": {
+          "x": -1770.0,
+          "y": 1110.0
+        },
+        "params": {
+          "steps": 64.0
+        }
+      },
+      {
+        "id": "sel_on3",
+        "kind": "compare",
+        "position": {
+          "x": -1520.0,
+          "y": 1110.0
+        },
+        "params": {
+          "op": "greater",
+          "b": 0.5
+        }
+      },
+      {
+        "id": "sel_btn4",
+        "kind": "button",
+        "position": {
+          "x": -2270.0,
+          "y": 1260.0
+        },
+        "params": {
+          "label": "White",
+          "mode": "flash",
+          "midi": "note",
+          "midiChannel": 1.0,
+          "midiNumber": 55.0
+        }
+      },
+      {
+        "id": "sel_any4",
+        "kind": "any",
+        "position": {
+          "x": -2020.0,
+          "y": 1260.0
+        },
+        "params": {
+          "count": 5.0
+        }
+      },
+      {
+        "id": "sel_cnt4",
+        "kind": "counter",
+        "position": {
+          "x": -1770.0,
+          "y": 1260.0
+        },
+        "params": {
+          "steps": 64.0
+        }
+      },
+      {
+        "id": "sel_on4",
+        "kind": "compare",
+        "position": {
+          "x": -1520.0,
+          "y": 1260.0
+        },
+        "params": {
+          "op": "greater",
+          "b": 0.5
+        }
+      },
+      {
+        "id": "sel_index",
+        "kind": "expression",
+        "position": {
+          "x": -1270.0,
+          "y": 960.0
+        },
+        "params": {
+          "formula": "pad1 * 1 + pad2 * 2 + pad3 * 3 + pad4 * 4"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "fromNode": "fan",
+        "fromSocket": "phase",
+        "toNode": "chase",
+        "toSocket": "phase"
+      },
+      {
+        "fromNode": "chase",
+        "fromSocket": "value",
+        "toNode": "n18",
+        "toSocket": "intensity"
+      },
+      {
+        "fromNode": "n31",
+        "fromSocket": "gate",
+        "toNode": "n18",
+        "toSocket": "enabled"
+      },
+      {
+        "fromNode": "n37",
+        "fromSocket": "gate",
+        "toNode": "n34",
+        "toSocket": "enabled"
+      },
+      {
+        "fromNode": "n38",
+        "fromSocket": "value",
+        "toNode": "n34",
+        "toSocket": "intensity"
+      },
+      {
+        "fromNode": "n41",
+        "fromSocket": "phase",
+        "toNode": "n38",
+        "toSocket": "phase"
+      },
+      {
+        "fromNode": "n51",
+        "fromSocket": "value",
+        "toNode": "fan",
+        "toSocket": "spread"
+      },
+      {
+        "fromNode": "n60",
+        "fromSocket": "gate",
+        "toNode": "n51",
+        "toSocket": "value"
+      },
+      {
+        "fromNode": "n82",
+        "fromSocket": "value",
+        "toNode": "n83",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "n82",
+        "fromSocket": "value",
+        "toNode": "n86",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "n83",
+        "fromSocket": "value",
+        "toNode": "n84",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "n84",
+        "fromSocket": "value",
+        "toNode": "n85",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "n86",
+        "fromSocket": "value",
+        "toNode": "n87",
+        "toSocket": "value"
+      },
+      {
+        "fromNode": "n85",
+        "fromSocket": "value",
+        "toNode": "n88",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "n87",
+        "fromSocket": "value",
+        "toNode": "n88",
+        "toSocket": "b"
+      },
+      {
+        "fromNode": "n85",
+        "fromSocket": "value",
+        "toNode": "n90",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "n90",
+        "fromSocket": "value",
+        "toNode": "n92",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "n91",
+        "fromSocket": "gate",
+        "toNode": "n92",
+        "toSocket": "b"
+      },
+      {
+        "fromNode": "n88",
+        "fromSocket": "value",
+        "toNode": "n93",
+        "toSocket": "intensity"
+      },
+      {
+        "fromNode": "n92",
+        "fromSocket": "value",
+        "toNode": "n93",
+        "toSocket": "enabled"
+      },
+      {
+        "fromNode": "n102",
+        "fromSocket": "value",
+        "toNode": "n105",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "n103",
+        "fromSocket": "gate",
+        "toNode": "n105",
+        "toSocket": "b"
+      },
+      {
+        "fromNode": "n105",
+        "fromSocket": "value",
+        "toNode": "n106",
+        "toSocket": "enabled"
+      },
+      {
+        "fromNode": "n108",
+        "fromSocket": "gate",
+        "toNode": "n28",
+        "toSocket": "enabled"
+      },
+      {
+        "fromNode": "n107",
+        "fromSocket": "value",
+        "toNode": "n28",
+        "toSocket": "strobe"
+      },
+      {
+        "fromNode": "chase",
+        "fromSocket": "value",
+        "toNode": "n110",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "n110",
+        "fromSocket": "value",
+        "toNode": "n112",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "n111",
+        "fromSocket": "gate",
+        "toNode": "n112",
+        "toSocket": "b"
+      },
+      {
+        "fromNode": "n112",
+        "fromSocket": "value",
+        "toNode": "n116",
+        "toSocket": "enabled"
+      },
+      {
+        "fromNode": "n113",
+        "fromSocket": "value",
+        "toNode": "n116",
+        "toSocket": "intensity"
+      },
+      {
+        "fromNode": "n114",
+        "fromSocket": "value",
+        "toNode": "n116",
+        "toSocket": "strobe"
+      },
+      {
+        "fromNode": "n117",
+        "fromSocket": "value",
+        "toNode": "n120",
+        "toSocket": "intensity"
+      },
+      {
+        "fromNode": "n121",
+        "fromSocket": "gate",
+        "toNode": "n120",
+        "toSocket": "enabled"
+      },
+      {
+        "fromNode": "n122",
+        "fromSocket": "value",
+        "toNode": "n106",
+        "toSocket": "intensity"
+      },
+      {
+        "fromNode": "n122",
+        "fromSocket": "value",
+        "toNode": "n102",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "n127",
+        "fromSocket": "color",
+        "toNode": "n93",
+        "toSocket": "color"
+      },
+      {
+        "fromNode": "n131",
+        "fromSocket": "color",
+        "toNode": "n120",
+        "toSocket": "color"
+      },
+      {
+        "fromNode": "sel_index",
+        "fromSocket": "value",
+        "toNode": "n150",
+        "toSocket": "index"
+      },
+      {
+        "fromNode": "n134",
+        "fromSocket": "color",
+        "toNode": "n150",
+        "toSocket": "in0"
+      },
+      {
+        "fromNode": "n135",
+        "fromSocket": "color",
+        "toNode": "n150",
+        "toSocket": "in1"
+      },
+      {
+        "fromNode": "n136",
+        "fromSocket": "color",
+        "toNode": "n150",
+        "toSocket": "in2"
+      },
+      {
+        "fromNode": "n137",
+        "fromSocket": "color",
+        "toNode": "n150",
+        "toSocket": "in3"
+      },
+      {
+        "fromNode": "n138",
+        "fromSocket": "color",
+        "toNode": "n150",
+        "toSocket": "in4"
+      },
+      {
+        "fromNode": "n150",
+        "fromSocket": "value",
+        "toNode": "n116",
+        "toSocket": "color"
+      },
+      {
+        "fromNode": "n150",
+        "fromSocket": "value",
+        "toNode": "n34",
+        "toSocket": "color"
+      },
+      {
+        "fromNode": "n150",
+        "fromSocket": "value",
+        "toNode": "n18",
+        "toSocket": "color"
+      },
+      {
+        "fromNode": "n150",
+        "fromSocket": "value",
+        "toNode": "n106",
+        "toSocket": "color"
+      },
+      {
+        "fromNode": "amber_sw",
+        "fromSocket": "value",
+        "toNode": "n116",
+        "toSocket": "amber"
+      },
+      {
+        "fromNode": "amber_sw",
+        "fromSocket": "value",
+        "toNode": "n34",
+        "toSocket": "amber"
+      },
+      {
+        "fromNode": "amber_sw",
+        "fromSocket": "value",
+        "toNode": "n18",
+        "toSocket": "amber"
+      },
+      {
+        "fromNode": "amber_sw",
+        "fromSocket": "value",
+        "toNode": "n106",
+        "toSocket": "amber"
+      },
+      {
+        "fromNode": "sel_btn0",
+        "fromSocket": "gate",
+        "toNode": "sel_cnt0",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "sel_any0",
+        "fromSocket": "gate",
+        "toNode": "sel_cnt0",
+        "toSocket": "reset"
+      },
+      {
+        "fromNode": "sel_cnt0",
+        "fromSocket": "index",
+        "toNode": "sel_on0",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "sel_btn1",
+        "fromSocket": "gate",
+        "toNode": "sel_any0",
+        "toSocket": "in0"
+      },
+      {
+        "fromNode": "sel_btn2",
+        "fromSocket": "gate",
+        "toNode": "sel_any0",
+        "toSocket": "in1"
+      },
+      {
+        "fromNode": "sel_btn3",
+        "fromSocket": "gate",
+        "toNode": "sel_any0",
+        "toSocket": "in2"
+      },
+      {
+        "fromNode": "sel_btn4",
+        "fromSocket": "gate",
+        "toNode": "sel_any0",
+        "toSocket": "in3"
+      },
+      {
+        "fromNode": "sel_btn1",
+        "fromSocket": "gate",
+        "toNode": "sel_cnt1",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "sel_any1",
+        "fromSocket": "gate",
+        "toNode": "sel_cnt1",
+        "toSocket": "reset"
+      },
+      {
+        "fromNode": "sel_cnt1",
+        "fromSocket": "index",
+        "toNode": "sel_on1",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "sel_btn0",
+        "fromSocket": "gate",
+        "toNode": "sel_any1",
+        "toSocket": "in0"
+      },
+      {
+        "fromNode": "sel_btn2",
+        "fromSocket": "gate",
+        "toNode": "sel_any1",
+        "toSocket": "in1"
+      },
+      {
+        "fromNode": "sel_btn3",
+        "fromSocket": "gate",
+        "toNode": "sel_any1",
+        "toSocket": "in2"
+      },
+      {
+        "fromNode": "sel_btn4",
+        "fromSocket": "gate",
+        "toNode": "sel_any1",
+        "toSocket": "in3"
+      },
+      {
+        "fromNode": "sel_btn2",
+        "fromSocket": "gate",
+        "toNode": "sel_cnt2",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "sel_any2",
+        "fromSocket": "gate",
+        "toNode": "sel_cnt2",
+        "toSocket": "reset"
+      },
+      {
+        "fromNode": "sel_cnt2",
+        "fromSocket": "index",
+        "toNode": "sel_on2",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "sel_btn0",
+        "fromSocket": "gate",
+        "toNode": "sel_any2",
+        "toSocket": "in0"
+      },
+      {
+        "fromNode": "sel_btn1",
+        "fromSocket": "gate",
+        "toNode": "sel_any2",
+        "toSocket": "in1"
+      },
+      {
+        "fromNode": "sel_btn3",
+        "fromSocket": "gate",
+        "toNode": "sel_any2",
+        "toSocket": "in2"
+      },
+      {
+        "fromNode": "sel_btn4",
+        "fromSocket": "gate",
+        "toNode": "sel_any2",
+        "toSocket": "in3"
+      },
+      {
+        "fromNode": "sel_btn3",
+        "fromSocket": "gate",
+        "toNode": "sel_cnt3",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "sel_any3",
+        "fromSocket": "gate",
+        "toNode": "sel_cnt3",
+        "toSocket": "reset"
+      },
+      {
+        "fromNode": "sel_cnt3",
+        "fromSocket": "index",
+        "toNode": "sel_on3",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "sel_btn0",
+        "fromSocket": "gate",
+        "toNode": "sel_any3",
+        "toSocket": "in0"
+      },
+      {
+        "fromNode": "sel_btn1",
+        "fromSocket": "gate",
+        "toNode": "sel_any3",
+        "toSocket": "in1"
+      },
+      {
+        "fromNode": "sel_btn2",
+        "fromSocket": "gate",
+        "toNode": "sel_any3",
+        "toSocket": "in2"
+      },
+      {
+        "fromNode": "sel_btn4",
+        "fromSocket": "gate",
+        "toNode": "sel_any3",
+        "toSocket": "in3"
+      },
+      {
+        "fromNode": "sel_btn4",
+        "fromSocket": "gate",
+        "toNode": "sel_cnt4",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "sel_any4",
+        "fromSocket": "gate",
+        "toNode": "sel_cnt4",
+        "toSocket": "reset"
+      },
+      {
+        "fromNode": "sel_cnt4",
+        "fromSocket": "index",
+        "toNode": "sel_on4",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "sel_btn0",
+        "fromSocket": "gate",
+        "toNode": "sel_any4",
+        "toSocket": "in0"
+      },
+      {
+        "fromNode": "sel_btn1",
+        "fromSocket": "gate",
+        "toNode": "sel_any4",
+        "toSocket": "in1"
+      },
+      {
+        "fromNode": "sel_btn2",
+        "fromSocket": "gate",
+        "toNode": "sel_any4",
+        "toSocket": "in2"
+      },
+      {
+        "fromNode": "sel_btn3",
+        "fromSocket": "gate",
+        "toNode": "sel_any4",
+        "toSocket": "in3"
+      },
+      {
+        "fromNode": "sel_on1",
+        "fromSocket": "value",
+        "toNode": "sel_index",
+        "toSocket": "pad1"
+      },
+      {
+        "fromNode": "sel_on2",
+        "fromSocket": "value",
+        "toNode": "sel_index",
+        "toSocket": "pad2"
+      },
+      {
+        "fromNode": "sel_on3",
+        "fromSocket": "value",
+        "toNode": "sel_index",
+        "toSocket": "pad3"
+      },
+      {
+        "fromNode": "sel_on4",
+        "fromSocket": "value",
+        "toNode": "sel_index",
+        "toSocket": "pad4"
+      },
+      {
+        "fromNode": "sel_index",
+        "fromSocket": "value",
+        "toNode": "amber_sw",
+        "toSocket": "index"
+      }
+    ]
+  },
+  "controls": {
+    "n103": 0.0,
+    "n108": 0.0,
+    "n111": 0.0,
+    "n121": 0.0,
+    "n31": 0.0,
+    "n37": 0.0,
+    "n60": 0.0,
+    "n91": 0.0
+  },
+  "bpm": 159.98347
+}

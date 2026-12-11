@@ -731,6 +731,39 @@ mod tests {
         assert_ne!(rig.channel("out", 5), -1.0, "and strobe is sent");
     }
 
+    /// The bundled Nov 15 show replaces the old Selector node with five pad
+    /// Buttons, Counters the other pads reset, and an Expression: the last
+    /// pad pressed picks the colour and it stays picked after release.
+    #[test]
+    fn bundled_show_colour_pads_latch_the_last_pad_pressed() {
+        let raw: serde_json::Value =
+            serde_json::from_str(include_str!("../../default-shows/Untitled Show_nov15.lumen")).unwrap();
+        let show = crate::showfile::migrate::migrate(raw).unwrap();
+        let patch = resolve(&pars(4), &library());
+        let groups = vec![Group { id: 1, name: "All".into(), fixture_numbers: (1..=4).collect() }];
+        let (plan, _) = compile(&show.graph, &patch, &groups);
+        let mut rig = Rig { plan, runtime: GraphRuntime::default(), layers: HashMap::new(), controls: HashMap::new(), beats: 0.0 };
+        fn index(rig: &mut Rig) -> f32 {
+            let next = rig.beats + 0.1;
+            rig.at(next);
+            rig.runtime.preview()["sel_index"][0][0]
+        }
+        fn press(rig: &mut Rig, pad: usize) -> f32 {
+            let id = format!("sel_btn{pad}");
+            rig.controls.insert(id.clone(), 1.0);
+            index(rig);
+            rig.controls.insert(id, 0.0);
+            index(rig)
+        }
+        assert_eq!(index(&mut rig), 0.0, "nothing pressed: the first colour");
+        assert_eq!(press(&mut rig, 3), 3.0, "Blue pressed and released stays Blue");
+        assert_eq!(index(&mut rig), 3.0);
+        assert_eq!(press(&mut rig, 1), 1.0, "then Amber");
+        assert_eq!(press(&mut rig, 1), 1.0, "Amber again stays Amber");
+        assert_eq!(press(&mut rig, 4), 4.0, "White");
+        assert_eq!(press(&mut rig, 0), 0.0, "back to Red");
+    }
+
     #[test]
     fn any_is_on_while_any_input_is() {
         let graph = Graph {

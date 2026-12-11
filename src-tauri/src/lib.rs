@@ -25,6 +25,7 @@ const AUTOSAVE_INTERVAL: Duration = Duration::from_secs(60);
 /// run. The last one opens on first launch.
 const DEFAULT_SHOWS: &[(&str, &str)] = &[
     ("Untitled Show.lumen", include_str!("../default-shows/Untitled Show.lumen")),
+    ("Untitled Show_nov15.lumen", include_str!("../default-shows/Untitled Show_nov15.lumen")),
     ("Untitled Show_redone.lumen", include_str!("../default-shows/Untitled Show_redone.lumen")),
 ];
 

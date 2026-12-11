@@ -243,6 +243,7 @@ mod tests {
         let store = ShowStore::new(root.join("data"));
         let shows: &[(&str, &str)] = &[
             ("a.lumen", include_str!("../../default-shows/Untitled Show.lumen")),
+            ("c.lumen", include_str!("../../default-shows/Untitled Show_nov15.lumen")),
             ("b.lumen", include_str!("../../default-shows/Untitled Show_redone.lumen")),
         ];
         let dest = root.join("Shows");
@@ -256,7 +257,7 @@ mod tests {
             assert!(issues.is_empty(), "{name}: {issues:?}");
         }
         let recent = store.recent();
-        assert_eq!(recent.len(), 2, "both shows parse and land in Recent");
+        assert_eq!(recent.len(), 3, "every show parses and lands in Recent");
         assert!(recent[0].path.ends_with("b.lumen"), "last bundled show opens first");
         assert!(!read_show_file(&dest.join("b.lumen")).unwrap().graph.nodes.is_empty());
 
