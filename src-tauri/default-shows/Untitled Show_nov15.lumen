@@ -170,7 +170,8 @@
           "y": -2.185894
         },
         "params": {
-          "group": 1.0
+          "group": 1.0,
+          "priority": 110.0
         },
         "frame": "n27"
       },

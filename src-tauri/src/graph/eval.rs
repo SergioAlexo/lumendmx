@@ -820,7 +820,7 @@ mod tests {
         assert!(sent, "without Hue, Beat flash works as before");
 
         // White MAX outranks everything running at once, and stops the strobe.
-        for id in ["hue_btn", "huechase_btn", "n108", "n111", "n31", "n37"] {
+        for id in ["hue_btn", "huechase_btn", "n111", "n31", "n37"] {
             rig.controls.insert(id.into(), 1.0);
         }
         rig.controls.insert("n121".into(), 1.0);
@@ -829,7 +829,16 @@ mod tests {
         let (white_priority, _) = rig.layers["graph-out-n120"];
         assert!(white_priority > top, "White MAX {white_priority} above every other running output {top}");
         assert_eq!([1, 2, 3, 4].map(|ch| rig.channel("n120", ch)), [255.0; 4], "full white");
-        assert_eq!(rig.channel("n120", 5), 0.0, "strobe off");
+        assert_eq!(rig.channel("n120", 5), 0.0, "White MAX alone: strobe off");
+
+        // ...but Strobe works on top of anything, White MAX included.
+        assert!(rig.layers.get("graph-out-n28").is_none_or(|(_, l)| l.values.is_empty()), "Strobe up: sends nothing");
+        rig.controls.insert("n108".into(), 1.0);
+        index(&mut rig);
+        let (strobe_priority, strobe) = &rig.layers["graph-out-n28"];
+        assert!(*strobe_priority > white_priority, "Strobe {strobe_priority} above White MAX {white_priority}");
+        assert!(strobe.values.get(&(1, 5)).is_some_and(|v| *v > 0.0), "and strobes: {:?}", strobe.values);
+        assert_eq!(strobe.values.len(), 4, "only the four strobe channels: {:?}", strobe.values);
         for id in ["hue_btn", "huechase_btn", "n108", "n111", "n31", "n37", "n121", "n103"] {
             rig.controls.insert(id.into(), 0.0);
         }
