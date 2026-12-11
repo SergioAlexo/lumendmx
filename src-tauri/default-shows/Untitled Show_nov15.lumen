@@ -861,7 +861,7 @@
         },
         "params": {
           "channels": 1.0,
-          "count": 5.0,
+          "count": 6.0,
           "exposed": "{\"out:value\":\"Value\"}",
           "type": "color"
         },
@@ -875,9 +875,44 @@
           "y": 406.91736000000003
         },
         "params": {
-          "count": 5.0,
+          "count": 6.0,
           "type": "number",
           "in1": 1.0
+        }
+      },
+      {
+        "id": "hue_steps",
+        "kind": "counter",
+        "position": {
+          "x": -2324.0292,
+          "y": 666.91736
+        },
+        "params": {
+          "steps": 12.0
+        }
+      },
+      {
+        "id": "hue_turn",
+        "kind": "math",
+        "position": {
+          "x": -2074.0292,
+          "y": 666.91736
+        },
+        "params": {
+          "op": "divide",
+          "b": 12.0
+        }
+      },
+      {
+        "id": "hue_colour",
+        "kind": "hsv",
+        "position": {
+          "x": -1824.0292,
+          "y": 666.91736
+        },
+        "params": {
+          "s": 1.0,
+          "v": 1.0
         }
       },
       {
@@ -891,7 +926,7 @@
           "color": "blue",
           "label": "Color pads: last pad pressed picks",
           "width": 1300.0,
-          "height": 870.0
+          "height": 1020.0
         }
       },
       {
@@ -917,7 +952,7 @@
           "y": 660.0
         },
         "params": {
-          "count": 5.0
+          "count": 6.0
         }
       },
       {
@@ -966,7 +1001,7 @@
           "y": 810.0
         },
         "params": {
-          "count": 5.0
+          "count": 6.0
         }
       },
       {
@@ -1015,7 +1050,7 @@
           "y": 960.0
         },
         "params": {
-          "count": 5.0
+          "count": 6.0
         }
       },
       {
@@ -1064,7 +1099,7 @@
           "y": 1110.0
         },
         "params": {
-          "count": 5.0
+          "count": 6.0
         }
       },
       {
@@ -1113,7 +1148,7 @@
           "y": 1260.0
         },
         "params": {
-          "count": 5.0
+          "count": 6.0
         }
       },
       {
@@ -1140,14 +1175,139 @@
         }
       },
       {
+        "id": "sel_btn5",
+        "kind": "button",
+        "position": {
+          "x": -2270.0,
+          "y": 1410.0
+        },
+        "params": {
+          "label": "Hue",
+          "mode": "flash",
+          "midi": "none",
+          "midiChannel": 0.0,
+          "midiNumber": 0.0
+        }
+      },
+      {
+        "id": "sel_any5",
+        "kind": "any",
+        "position": {
+          "x": -2020.0,
+          "y": 1410.0
+        },
+        "params": {
+          "count": 6.0
+        }
+      },
+      {
+        "id": "sel_cnt5",
+        "kind": "counter",
+        "position": {
+          "x": -1770.0,
+          "y": 1410.0
+        },
+        "params": {
+          "steps": 64.0
+        }
+      },
+      {
+        "id": "sel_on5",
+        "kind": "compare",
+        "position": {
+          "x": -1520.0,
+          "y": 1410.0
+        },
+        "params": {
+          "op": "greater",
+          "b": 0.5
+        }
+      },
+      {
         "id": "sel_index",
         "kind": "expression",
         "position": {
           "x": -1270.0,
-          "y": 960.0
+          "y": 1110.0
         },
         "params": {
-          "formula": "pad1 * 1 + pad2 * 2 + pad3 * 3 + pad4 * 4"
+          "formula": "pad1 * 1 + pad2 * 2 + pad3 * 3 + pad4 * 4 + pad5 * 5"
+        }
+      },
+      {
+        "id": "redmax_btn",
+        "kind": "button",
+        "position": {
+          "x": 1974.6984,
+          "y": 684.6966
+        },
+        "params": {
+          "label": "Red MAX",
+          "mode": "flash",
+          "midi": "none"
+        }
+      },
+      {
+        "id": "redmax_colour",
+        "kind": "rgb",
+        "position": {
+          "x": 2098.7239,
+          "y": 789.1122
+        },
+        "params": {
+          "r": 1.0,
+          "g": 0.0,
+          "b": 0.0
+        }
+      },
+      {
+        "id": "redmax_out",
+        "kind": "output",
+        "position": {
+          "x": 2348.7239,
+          "y": 789.1122
+        },
+        "params": {
+          "group": 1.0,
+          "priority": 30.0
+        }
+      },
+      {
+        "id": "greenmax_btn",
+        "kind": "button",
+        "position": {
+          "x": 1974.6984,
+          "y": 904.6966
+        },
+        "params": {
+          "label": "Green MAX",
+          "mode": "flash",
+          "midi": "none"
+        }
+      },
+      {
+        "id": "greenmax_colour",
+        "kind": "rgb",
+        "position": {
+          "x": 2098.7239,
+          "y": 1009.1122
+        },
+        "params": {
+          "r": 0.0,
+          "g": 1.0,
+          "b": 0.0
+        }
+      },
+      {
+        "id": "greenmax_out",
+        "kind": "output",
+        "position": {
+          "x": 2348.7239,
+          "y": 1009.1122
+        },
+        "params": {
+          "group": 1.0,
+          "priority": 30.0
         }
       }
     ],
@@ -1459,6 +1619,30 @@
         "toSocket": "amber"
       },
       {
+        "fromNode": "sel_btn5",
+        "fromSocket": "gate",
+        "toNode": "hue_steps",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "hue_steps",
+        "fromSocket": "index",
+        "toNode": "hue_turn",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "hue_turn",
+        "fromSocket": "value",
+        "toNode": "hue_colour",
+        "toSocket": "h"
+      },
+      {
+        "fromNode": "hue_colour",
+        "fromSocket": "color",
+        "toNode": "n150",
+        "toSocket": "in5"
+      },
+      {
         "fromNode": "sel_btn0",
         "fromSocket": "gate",
         "toNode": "sel_cnt0",
@@ -1499,6 +1683,12 @@
         "fromSocket": "gate",
         "toNode": "sel_any0",
         "toSocket": "in3"
+      },
+      {
+        "fromNode": "sel_btn5",
+        "fromSocket": "gate",
+        "toNode": "sel_any0",
+        "toSocket": "in4"
       },
       {
         "fromNode": "sel_btn1",
@@ -1543,6 +1733,12 @@
         "toSocket": "in3"
       },
       {
+        "fromNode": "sel_btn5",
+        "fromSocket": "gate",
+        "toNode": "sel_any1",
+        "toSocket": "in4"
+      },
+      {
         "fromNode": "sel_btn2",
         "fromSocket": "gate",
         "toNode": "sel_cnt2",
@@ -1583,6 +1779,12 @@
         "fromSocket": "gate",
         "toNode": "sel_any2",
         "toSocket": "in3"
+      },
+      {
+        "fromNode": "sel_btn5",
+        "fromSocket": "gate",
+        "toNode": "sel_any2",
+        "toSocket": "in4"
       },
       {
         "fromNode": "sel_btn3",
@@ -1627,6 +1829,12 @@
         "toSocket": "in3"
       },
       {
+        "fromNode": "sel_btn5",
+        "fromSocket": "gate",
+        "toNode": "sel_any3",
+        "toSocket": "in4"
+      },
+      {
         "fromNode": "sel_btn4",
         "fromSocket": "gate",
         "toNode": "sel_cnt4",
@@ -1669,6 +1877,60 @@
         "toSocket": "in3"
       },
       {
+        "fromNode": "sel_btn5",
+        "fromSocket": "gate",
+        "toNode": "sel_any4",
+        "toSocket": "in4"
+      },
+      {
+        "fromNode": "sel_btn5",
+        "fromSocket": "gate",
+        "toNode": "sel_cnt5",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "sel_any5",
+        "fromSocket": "gate",
+        "toNode": "sel_cnt5",
+        "toSocket": "reset"
+      },
+      {
+        "fromNode": "sel_cnt5",
+        "fromSocket": "index",
+        "toNode": "sel_on5",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "sel_btn0",
+        "fromSocket": "gate",
+        "toNode": "sel_any5",
+        "toSocket": "in0"
+      },
+      {
+        "fromNode": "sel_btn1",
+        "fromSocket": "gate",
+        "toNode": "sel_any5",
+        "toSocket": "in1"
+      },
+      {
+        "fromNode": "sel_btn2",
+        "fromSocket": "gate",
+        "toNode": "sel_any5",
+        "toSocket": "in2"
+      },
+      {
+        "fromNode": "sel_btn3",
+        "fromSocket": "gate",
+        "toNode": "sel_any5",
+        "toSocket": "in3"
+      },
+      {
+        "fromNode": "sel_btn4",
+        "fromSocket": "gate",
+        "toNode": "sel_any5",
+        "toSocket": "in4"
+      },
+      {
         "fromNode": "sel_on1",
         "fromSocket": "value",
         "toNode": "sel_index",
@@ -1693,10 +1955,52 @@
         "toSocket": "pad4"
       },
       {
+        "fromNode": "sel_on5",
+        "fromSocket": "value",
+        "toNode": "sel_index",
+        "toSocket": "pad5"
+      },
+      {
         "fromNode": "sel_index",
         "fromSocket": "value",
         "toNode": "amber_sw",
         "toSocket": "index"
+      },
+      {
+        "fromNode": "redmax_btn",
+        "fromSocket": "gate",
+        "toNode": "redmax_out",
+        "toSocket": "enabled"
+      },
+      {
+        "fromNode": "redmax_colour",
+        "fromSocket": "color",
+        "toNode": "redmax_out",
+        "toSocket": "color"
+      },
+      {
+        "fromNode": "n117",
+        "fromSocket": "value",
+        "toNode": "redmax_out",
+        "toSocket": "intensity"
+      },
+      {
+        "fromNode": "greenmax_btn",
+        "fromSocket": "gate",
+        "toNode": "greenmax_out",
+        "toSocket": "enabled"
+      },
+      {
+        "fromNode": "greenmax_colour",
+        "fromSocket": "color",
+        "toNode": "greenmax_out",
+        "toSocket": "color"
+      },
+      {
+        "fromNode": "n117",
+        "fromSocket": "value",
+        "toNode": "greenmax_out",
+        "toSocket": "intensity"
       }
     ]
   },
