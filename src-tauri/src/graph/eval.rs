@@ -784,6 +784,56 @@ mod tests {
         index(&mut rig);
         assert!(!hue_on(&rig), "off");
 
+        // Hue chase: with Hue on, one fixture at a time, moving along.
+        let dimmers = |rig: &Rig| [1u16, 7, 13, 19].map(|ch| rig.channel("hue_out", ch));
+        rig.controls.insert("hue_btn".into(), 1.0);
+        index(&mut rig);
+        assert_eq!(dimmers(&rig), [255.0; 4], "Hue alone: every fixture at full");
+        rig.controls.insert("huechase_btn".into(), 1.0);
+        let mut lit_seen = std::collections::HashSet::new();
+        for _ in 0..40 {
+            index(&mut rig);
+            let lit: Vec<usize> = dimmers(&rig).iter().enumerate().filter(|(_, v)| **v > 0.0).map(|(i, _)| i).collect();
+            assert_eq!(lit.len(), 1, "one at a time: {:?}", dimmers(&rig));
+            lit_seen.insert(lit[0]);
+        }
+        assert_eq!(lit_seen.len(), 4, "the chase moves through all four");
+        rig.controls.insert("huechase_btn".into(), 0.0);
+
+        // Beat flash with Hue on pulses the Hue colour, and its own output
+        // stands aside so it doesn't light everything.
+        rig.controls.insert("n103".into(), 1.0);
+        let flash_sent = |rig: &Rig| rig.layers.get("graph-out-n106").is_some_and(|(_, l)| !l.values.is_empty());
+        let mut levels = Vec::new();
+        for _ in 0..20 {
+            index(&mut rig);
+            assert!(!flash_sent(&rig), "Beat flash's own output is off under Hue");
+            levels.push(dimmers(&rig)[0]);
+        }
+        assert!(levels.iter().any(|v| *v < 200.0) && levels.iter().any(|v| *v > 200.0), "Hue pulses with the beat: {levels:?}");
+        rig.controls.insert("hue_btn".into(), 0.0);
+        let mut sent = false;
+        for _ in 0..20 {
+            index(&mut rig);
+            sent |= flash_sent(&rig);
+        }
+        assert!(sent, "without Hue, Beat flash works as before");
+
+        // White MAX outranks everything running at once, and stops the strobe.
+        for id in ["hue_btn", "huechase_btn", "n108", "n111", "n31", "n37"] {
+            rig.controls.insert(id.into(), 1.0);
+        }
+        rig.controls.insert("n121".into(), 1.0);
+        index(&mut rig);
+        let top = rig.layers.iter().filter(|(k, (_, l))| *k != "graph-out-n120" && !l.values.is_empty()).map(|(_, (p, _))| *p).max().unwrap();
+        let (white_priority, _) = rig.layers["graph-out-n120"];
+        assert!(white_priority > top, "White MAX {white_priority} above every other running output {top}");
+        assert_eq!([1, 2, 3, 4].map(|ch| rig.channel("n120", ch)), [255.0; 4], "full white");
+        assert_eq!(rig.channel("n120", 5), 0.0, "strobe off");
+        for id in ["hue_btn", "huechase_btn", "n108", "n111", "n31", "n37", "n121", "n103"] {
+            rig.controls.insert(id.into(), 0.0);
+        }
+
         // Red MAX and Green MAX send their output only while held, like White MAX.
         for name in ["red", "green", "white"] {
             let (button, out) = if name == "white" {

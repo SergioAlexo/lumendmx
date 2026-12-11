@@ -700,7 +700,7 @@
         },
         "params": {
           "group": 1.0,
-          "priority": 30.0
+          "priority": 100.0
         },
         "frame": null
       },
@@ -1275,6 +1275,52 @@
           "group": 1.0,
           "priority": 30.0
         }
+      },
+      {
+        "id": "huechase_btn",
+        "kind": "button",
+        "position": {
+          "x": 1974.6984,
+          "y": 1344.6966
+        },
+        "params": {
+          "label": "Hue chase",
+          "mode": "toggle",
+          "midi": "none"
+        }
+      },
+      {
+        "id": "hue_level",
+        "kind": "expression",
+        "position": {
+          "x": 2098.7239,
+          "y": 1449.1122
+        },
+        "params": {
+          "formula": "level * mix(1, chase, c) * mix(1, flash, f)"
+        }
+      },
+      {
+        "id": "flash_gate",
+        "kind": "expression",
+        "position": {
+          "x": 1757.9136,
+          "y": -1664.7755
+        },
+        "params": {
+          "formula": "on * (1 - hue)"
+        }
+      },
+      {
+        "id": "whitemax_nostrobe",
+        "kind": "number",
+        "position": {
+          "x": 2098.7239,
+          "y": 689.1122
+        },
+        "params": {
+          "value": 0.0
+        }
       }
     ],
     "edges": [
@@ -1409,12 +1455,6 @@
         "fromSocket": "gate",
         "toNode": "n105",
         "toSocket": "b"
-      },
-      {
-        "fromNode": "n105",
-        "fromSocket": "value",
-        "toNode": "n106",
-        "toSocket": "enabled"
       },
       {
         "fromNode": "n108",
@@ -1881,8 +1921,62 @@
       {
         "fromNode": "n117",
         "fromSocket": "value",
+        "toNode": "hue_level",
+        "toSocket": "level"
+      },
+      {
+        "fromNode": "chase",
+        "fromSocket": "value",
+        "toNode": "hue_level",
+        "toSocket": "chase"
+      },
+      {
+        "fromNode": "huechase_btn",
+        "fromSocket": "gate",
+        "toNode": "hue_level",
+        "toSocket": "c"
+      },
+      {
+        "fromNode": "n122",
+        "fromSocket": "value",
+        "toNode": "hue_level",
+        "toSocket": "flash"
+      },
+      {
+        "fromNode": "n103",
+        "fromSocket": "gate",
+        "toNode": "hue_level",
+        "toSocket": "f"
+      },
+      {
+        "fromNode": "hue_level",
+        "fromSocket": "value",
         "toNode": "hue_out",
         "toSocket": "intensity"
+      },
+      {
+        "fromNode": "n105",
+        "fromSocket": "value",
+        "toNode": "flash_gate",
+        "toSocket": "on"
+      },
+      {
+        "fromNode": "hue_btn",
+        "fromSocket": "gate",
+        "toNode": "flash_gate",
+        "toSocket": "hue"
+      },
+      {
+        "fromNode": "flash_gate",
+        "fromSocket": "value",
+        "toNode": "n106",
+        "toSocket": "enabled"
+      },
+      {
+        "fromNode": "whitemax_nostrobe",
+        "fromSocket": "value",
+        "toNode": "n120",
+        "toSocket": "strobe"
       }
     ]
   },
