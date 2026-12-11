@@ -1,0 +1,744 @@
+{
+  "schemaVersion": 9,
+  "id": "480c6580-e43e-4428-96e3-ff0212a1fff1",
+  "name": "Untitled Show",
+  "createdAt": "2026-10-26T02:12:55.782410100+00:00",
+  "modifiedAt": "2026-10-26T03:44:46.854250800+00:00",
+  "universes": [
+    {
+      "id": 1,
+      "name": "Universe 1",
+      "driver": {
+        "kind": "ftdi",
+        "port": "COM9",
+        "rateHz": 30
+      }
+    }
+  ],
+  "patch": [
+    {
+      "id": "45579cc4-1751-498f-aa4f-917bc31cebb9",
+      "fixtureId": "generic-6color-par",
+      "modeIndex": 1,
+      "address": 1,
+      "name": "6-Color LED Par (RGBWAU) 1",
+      "universe": 1,
+      "fixtureNumber": 1,
+      "invertPan": false,
+      "invertTilt": false,
+      "swapPanTilt": false
+    },
+    {
+      "id": "7f489b33-8179-4e4f-869c-ae5df4b0e2ee",
+      "fixtureId": "generic-6color-par",
+      "modeIndex": 1,
+      "address": 11,
+      "name": "6-Color LED Par (RGBWAU) 2",
+      "universe": 1,
+      "fixtureNumber": 2,
+      "invertPan": false,
+      "invertTilt": false,
+      "swapPanTilt": false
+    },
+    {
+      "id": "304198d4-7afb-4d07-9f6f-da131be2b11c",
+      "fixtureId": "generic-6color-par",
+      "modeIndex": 1,
+      "address": 21,
+      "name": "6-Color LED Par (RGBWAU) 3",
+      "universe": 1,
+      "fixtureNumber": 3,
+      "invertPan": false,
+      "invertTilt": false,
+      "swapPanTilt": false
+    },
+    {
+      "id": "c5284908-06ad-40fb-bca2-2131e4b0eb30",
+      "fixtureId": "generic-6color-par",
+      "modeIndex": 1,
+      "address": 31,
+      "name": "6-Color LED Par (RGBWAU) 4",
+      "universe": 1,
+      "fixtureNumber": 4,
+      "invertPan": false,
+      "invertTilt": false,
+      "swapPanTilt": false
+    }
+  ],
+  "settings": {
+    "outputRateHz": 30,
+    "defaultFadeMs": 0,
+    "beatOffsetMs": 0.0
+  },
+  "groups": [
+    {
+      "id": 1,
+      "name": "Group 1",
+      "fixtureNumbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "fr_chase",
+        "kind": "frame",
+        "position": {
+          "x": -940.0,
+          "y": -80.0
+        },
+        "params": {
+          "color": "blue",
+          "height": 300.0,
+          "label": "Chase timing",
+          "width": 800.0
+        }
+      },
+      {
+        "id": "fan",
+        "kind": "fan",
+        "position": {
+          "x": -910.0,
+          "y": -20.0
+        },
+        "params": {
+          "spread": 1.0
+        }
+      },
+      {
+        "id": "lfo",
+        "kind": "lfo",
+        "position": {
+          "x": -660.0,
+          "y": -20.0
+        },
+        "params": {
+          "rate": 0.25,
+          "unit": "beats",
+          "waveform": "square",
+          "width": 25.0
+        }
+      },
+      {
+        "id": "fr_color",
+        "kind": "frame",
+        "position": {
+          "x": -940.0,
+          "y": 260.0
+        },
+        "params": {
+          "color": "purple",
+          "height": 300.0,
+          "label": "Random colour per hit",
+          "width": 800.0
+        }
+      },
+      {
+        "id": "rnd",
+        "kind": "random",
+        "position": {
+          "x": -660.0,
+          "y": 320.0
+        },
+        "params": {
+          "seed": 7.0
+        }
+      },
+      {
+        "id": "hsv",
+        "kind": "hsv",
+        "position": {
+          "x": -400.0,
+          "y": 320.0
+        },
+        "params": {
+          "s": 1.0,
+          "v": 1.0
+        }
+      },
+      {
+        "id": "fr_master",
+        "kind": "frame",
+        "position": {
+          "x": -100.0,
+          "y": -80.0
+        },
+        "params": {
+          "color": "gray",
+          "height": 500.0,
+          "label": "Master + chase strobe",
+          "width": 340.0
+        }
+      },
+      {
+        "id": "master",
+        "kind": "fader",
+        "position": {
+          "x": -70.0,
+          "y": -20.0
+        },
+        "params": {
+          "label": "Chase master"
+        }
+      },
+      {
+        "id": "dim",
+        "kind": "math",
+        "position": {
+          "x": -70.0,
+          "y": 140.0
+        },
+        "params": {
+          "clamp": true,
+          "op": "multiply"
+        }
+      },
+      {
+        "id": "out",
+        "kind": "output",
+        "position": {
+          "x": 320.0,
+          "y": 100.0
+        },
+        "params": {
+          "group": 1.0
+        }
+      },
+      {
+        "id": "n1",
+        "kind": "frame",
+        "position": {
+          "x": -940.0,
+          "y": 600.0
+        },
+        "params": {
+          "color": "red",
+          "height": 380.0,
+          "label": "White strobe (hold MIDI note)",
+          "width": 1500.0
+        }
+      },
+      {
+        "id": "n2",
+        "kind": "button",
+        "position": {
+          "x": -910.0,
+          "y": 660.0
+        },
+        "params": {
+          "label": "White strobe",
+          "mode": "flash",
+          "midi": "note",
+          "midiChannel": 10.0,
+          "midiNumber": 47.0
+        }
+      },
+      {
+        "id": "n3",
+        "kind": "hsv",
+        "position": {
+          "x": -400.0,
+          "y": 660.0
+        },
+        "params": {
+          "s": 0.0,
+          "v": 1.0
+        }
+      },
+      {
+        "id": "n5",
+        "kind": "number",
+        "position": {
+          "x": -400.0,
+          "y": 870.0
+        },
+        "params": {
+          "value": 1.0
+        }
+      },
+      {
+        "id": "n6",
+        "kind": "output",
+        "position": {
+          "x": 320.0,
+          "y": 680.0
+        },
+        "params": {
+          "group": 1.0,
+          "priority": 10.0
+        }
+      },
+      {
+        "id": "n7",
+        "kind": "number",
+        "position": {
+          "x": -70.0,
+          "y": 300.0
+        },
+        "params": {
+          "value": 2.37
+        }
+      },
+      {
+        "id": "n12",
+        "kind": "button",
+        "position": {
+          "x": -610.0,
+          "y": -280.0
+        },
+        "params": {
+          "label": "Chase strobe",
+          "mode": "flash",
+          "midi": "note",
+          "midiChannel": 10.0,
+          "midiNumber": 43.0
+        }
+      },
+      {
+        "id": "n13",
+        "kind": "toggle",
+        "position": {
+          "x": -360.0,
+          "y": -280.0
+        },
+        "params": {}
+      },
+      {
+        "id": "n14",
+        "kind": "frame",
+        "position": {
+          "x": -640.0,
+          "y": -340.0
+        },
+        "params": {
+          "color": "orange",
+          "height": 220.0,
+          "label": "Chase strobe on/off (MIDI pad)",
+          "width": 560.0
+        }
+      },
+      {
+        "id": "n15",
+        "kind": "number",
+        "position": {
+          "x": -400.0,
+          "y": 770.0
+        },
+        "params": {
+          "value": 0.85
+        }
+      },
+      {
+        "id": "n16",
+        "kind": "frame",
+        "position": {
+          "x": -940.0,
+          "y": 1300.0
+        },
+        "params": {
+          "color": "yellow",
+          "height": 260.0,
+          "label": "Static random colours (MIDI pad toggles, replaces chase)",
+          "width": 1500.0
+        }
+      },
+      {
+        "id": "n17",
+        "kind": "button",
+        "position": {
+          "x": -910.0,
+          "y": 1360.0
+        },
+        "params": {
+          "label": "Static colours",
+          "mode": "flash",
+          "midi": "note",
+          "midiChannel": 10.0,
+          "midiNumber": 39.0
+        }
+      },
+      {
+        "id": "n18",
+        "kind": "toggle",
+        "position": {
+          "x": -660.0,
+          "y": 1360.0
+        },
+        "params": {}
+      },
+      {
+        "id": "n19",
+        "kind": "random",
+        "position": {
+          "x": -400.0,
+          "y": 1360.0
+        },
+        "params": {
+          "seed": 3.0
+        }
+      },
+      {
+        "id": "n20",
+        "kind": "hsv",
+        "position": {
+          "x": -140.0,
+          "y": 1360.0
+        },
+        "params": {
+          "s": 1.0,
+          "v": 1.0
+        }
+      },
+      {
+        "id": "n21",
+        "kind": "output",
+        "position": {
+          "x": 320.0,
+          "y": 1360.0
+        },
+        "params": {
+          "group": 1.0,
+          "priority": 5.0
+        }
+      },
+      {
+        "id": "n22",
+        "kind": "frame",
+        "position": {
+          "x": -2220.0,
+          "y": -80.0
+        },
+        "params": {
+          "color": "green",
+          "height": 580.0,
+          "label": "Chase direction (pad A flips, pad B bounces)",
+          "width": 1240.0
+        }
+      },
+      {
+        "id": "n23",
+        "kind": "button",
+        "position": {
+          "x": -2190.0,
+          "y": -20.0
+        },
+        "params": {
+          "label": "Flip direction",
+          "mode": "flash",
+          "midi": "note",
+          "midiChannel": 10.0,
+          "midiNumber": 38.0
+        }
+      },
+      {
+        "id": "n24",
+        "kind": "toggle",
+        "position": {
+          "x": -1950.0,
+          "y": -20.0
+        },
+        "params": {}
+      },
+      {
+        "id": "n25",
+        "kind": "button",
+        "position": {
+          "x": -2190.0,
+          "y": 150.0
+        },
+        "params": {
+          "label": "Bounce",
+          "mode": "flash",
+          "midi": "note",
+          "midiChannel": 10.0,
+          "midiNumber": 42.0
+        }
+      },
+      {
+        "id": "n26",
+        "kind": "toggle",
+        "position": {
+          "x": -1950.0,
+          "y": 150.0
+        },
+        "params": {}
+      },
+      {
+        "id": "n27",
+        "kind": "lfo",
+        "position": {
+          "x": -1950.0,
+          "y": 300.0
+        },
+        "params": {
+          "rate": 0.125,
+          "unit": "beats",
+          "waveform": "square"
+        }
+      },
+      {
+        "id": "n28",
+        "kind": "switch",
+        "position": {
+          "x": -1700.0,
+          "y": 40.0
+        },
+        "params": {
+          "count": 2.0,
+          "type": "number"
+        }
+      },
+      {
+        "id": "n29",
+        "kind": "fan",
+        "position": {
+          "x": -1703.4178,
+          "y": 224.36615
+        },
+        "params": {
+          "spread": -1.0
+        }
+      },
+      {
+        "id": "n30",
+        "kind": "fixtureIndex",
+        "position": {
+          "x": -1700.0,
+          "y": 370.0
+        },
+        "params": {}
+      },
+      {
+        "id": "n31",
+        "kind": "math",
+        "position": {
+          "x": -1441.2018,
+          "y": 323.85907
+        },
+        "params": {
+          "a": 1.0,
+          "op": "divide"
+        }
+      },
+      {
+        "id": "n32",
+        "kind": "math",
+        "position": {
+          "x": -1465.1268,
+          "y": 153.09842
+        },
+        "params": {
+          "op": "add"
+        }
+      },
+      {
+        "id": "n33",
+        "kind": "switch",
+        "position": {
+          "x": -1220.0,
+          "y": 40.0
+        },
+        "params": {
+          "count": 2.0,
+          "type": "number"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "fromNode": "lfo",
+        "fromSocket": "value",
+        "toNode": "rnd",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "rnd",
+        "fromSocket": "value",
+        "toNode": "hsv",
+        "toSocket": "h"
+      },
+      {
+        "fromNode": "master",
+        "fromSocket": "value",
+        "toNode": "dim",
+        "toSocket": "b"
+      },
+      {
+        "fromNode": "dim",
+        "fromSocket": "value",
+        "toNode": "out",
+        "toSocket": "intensity"
+      },
+      {
+        "fromNode": "hsv",
+        "fromSocket": "color",
+        "toNode": "out",
+        "toSocket": "color"
+      },
+      {
+        "fromNode": "lfo",
+        "fromSocket": "value",
+        "toNode": "dim",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "n3",
+        "fromSocket": "color",
+        "toNode": "n6",
+        "toSocket": "color"
+      },
+      {
+        "fromNode": "n2",
+        "fromSocket": "gate",
+        "toNode": "n6",
+        "toSocket": "enabled"
+      },
+      {
+        "fromNode": "n5",
+        "fromSocket": "value",
+        "toNode": "n6",
+        "toSocket": "intensity"
+      },
+      {
+        "fromNode": "n7",
+        "fromSocket": "value",
+        "toNode": "out",
+        "toSocket": "strobe"
+      },
+      {
+        "fromNode": "n12",
+        "fromSocket": "gate",
+        "toNode": "n13",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "n13",
+        "fromSocket": "value",
+        "toNode": "n7",
+        "toSocket": "enabled"
+      },
+      {
+        "fromNode": "n15",
+        "fromSocket": "value",
+        "toNode": "n6",
+        "toSocket": "strobe"
+      },
+      {
+        "fromNode": "n17",
+        "fromSocket": "gate",
+        "toNode": "n18",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "n18",
+        "fromSocket": "value",
+        "toNode": "n19",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "n19",
+        "fromSocket": "value",
+        "toNode": "n20",
+        "toSocket": "h"
+      },
+      {
+        "fromNode": "n20",
+        "fromSocket": "color",
+        "toNode": "n21",
+        "toSocket": "color"
+      },
+      {
+        "fromNode": "master",
+        "fromSocket": "value",
+        "toNode": "n21",
+        "toSocket": "intensity"
+      },
+      {
+        "fromNode": "n18",
+        "fromSocket": "value",
+        "toNode": "n21",
+        "toSocket": "enabled"
+      },
+      {
+        "fromNode": "n23",
+        "fromSocket": "gate",
+        "toNode": "n24",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "n25",
+        "fromSocket": "gate",
+        "toNode": "n26",
+        "toSocket": "trigger"
+      },
+      {
+        "fromNode": "n26",
+        "fromSocket": "value",
+        "toNode": "n28",
+        "toSocket": "index"
+      },
+      {
+        "fromNode": "n24",
+        "fromSocket": "value",
+        "toNode": "n28",
+        "toSocket": "in0"
+      },
+      {
+        "fromNode": "n27",
+        "fromSocket": "value",
+        "toNode": "n28",
+        "toSocket": "in1"
+      },
+      {
+        "fromNode": "n30",
+        "fromSocket": "count",
+        "toNode": "n31",
+        "toSocket": "b"
+      },
+      {
+        "fromNode": "n29",
+        "fromSocket": "phase",
+        "toNode": "n32",
+        "toSocket": "a"
+      },
+      {
+        "fromNode": "n31",
+        "fromSocket": "value",
+        "toNode": "n32",
+        "toSocket": "b"
+      },
+      {
+        "fromNode": "fan",
+        "fromSocket": "phase",
+        "toNode": "n33",
+        "toSocket": "in0"
+      },
+      {
+        "fromNode": "n32",
+        "fromSocket": "value",
+        "toNode": "n33",
+        "toSocket": "in1"
+      },
+      {
+        "fromNode": "n33",
+        "fromSocket": "value",
+        "toNode": "lfo",
+        "toSocket": "phase"
+      },
+      {
+        "fromNode": "n28",
+        "fromSocket": "value",
+        "toNode": "n33",
+        "toSocket": "index"
+      }
+    ]
+  },
+  "controls": {
+    "master": 1.0
+  },
+  "bpm": 126.7221
+}

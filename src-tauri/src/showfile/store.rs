@@ -87,6 +87,25 @@ impl ShowStore {
         }
     }
 
+    /// Copies the shows bundled with the app into `dest_dir` and lists them
+    /// under Recent, once: a show whose file is already there is left alone,
+    /// so the user's edits (or deleting it from Recent) stick. The last show
+    /// in `shows` ends up newest in Recent, so it opens on first launch.
+    pub fn install_default_shows(&self, dest_dir: &Path, shows: &[(&str, &str)]) {
+        for (file_name, contents) in shows {
+            let path = dest_dir.join(file_name);
+            if path.exists() {
+                continue;
+            }
+            if fs::create_dir_all(dest_dir).is_err() || fs::write(&path, contents).is_err() {
+                continue;
+            }
+            if let Ok(show) = read_show_file(&path) {
+                self.touch_recent(&path.to_string_lossy(), &show.name);
+            }
+        }
+    }
+
     fn node_presets_path(&self) -> PathBuf {
         self.data_dir.join("node-presets.json")
     }
@@ -215,6 +234,37 @@ mod tests {
 
     fn at(hour: u32) -> Option<DateTime<Utc>> {
         Some(Utc.with_ymd_and_hms(2026, 9, 30, hour, 0, 0).unwrap())
+    }
+
+    #[test]
+    fn bundled_default_shows_install_once_and_load() {
+        let root = std::env::temp_dir().join(format!("lumen-defaults-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let store = ShowStore::new(root.join("data"));
+        let shows: &[(&str, &str)] = &[
+            ("a.lumen", include_str!("../../default-shows/Untitled Show.lumen")),
+            ("b.lumen", include_str!("../../default-shows/Untitled Show_redone.lumen")),
+        ];
+        let dest = root.join("Shows");
+        store.install_default_shows(&dest, shows);
+        for (name, _) in shows {
+            let show = read_show_file(&dest.join(name)).unwrap_or_else(|e| panic!("{name}: {e}"));
+            let patch = crate::show::resolve::ResolvedPatch::default();
+            let (_, issues) = crate::graph::compile::compile(&show.graph, &patch, &show.groups);
+            // No fixture library in a unit test, so "not patched" is expected.
+            let issues: Vec<_> = issues.iter().filter(|i| !i.message.contains("not patched")).map(|i| format!("{}: {}", i.node, i.message)).collect();
+            assert!(issues.is_empty(), "{name}: {issues:?}");
+        }
+        let recent = store.recent();
+        assert_eq!(recent.len(), 2, "both shows parse and land in Recent");
+        assert!(recent[0].path.ends_with("b.lumen"), "last bundled show opens first");
+        assert!(!read_show_file(&dest.join("b.lumen")).unwrap().graph.nodes.is_empty());
+
+        // A second run leaves an edited copy alone.
+        fs::write(dest.join("a.lumen"), "edited").unwrap();
+        store.install_default_shows(&dest, shows);
+        assert_eq!(fs::read_to_string(dest.join("a.lumen")).unwrap(), "edited");
+        let _ = fs::remove_dir_all(&root);
     }
 
     #[test]

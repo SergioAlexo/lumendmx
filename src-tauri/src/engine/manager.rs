@@ -232,6 +232,7 @@ impl EngineManager {
             let display_interval = Duration::from_secs_f64(1.0 / DISPLAY_HZ);
             let mut last_tick = Instant::now();
             let mut last_display = Instant::now();
+            let output = app.state::<OutputManager>();
 
             loop {
                 let now = Instant::now();
@@ -240,11 +241,10 @@ impl EngineManager {
 
                 shared.advance(dt_ms);
 
-                let output = app.state::<OutputManager>();
                 let universe_ids = output.universe_ids();
                 let show_display = now.duration_since(last_display) >= display_interval;
 
-                for universe_id in universe_ids {
+                for &universe_id in &universe_ids {
                     let frame = {
                         let state = state.lock().unwrap();
                         merge_universe(&state, universe_id)

@@ -6,7 +6,7 @@ use super::audio_input::AudioDeviceInfo;
 use super::manager::{list_audio_inputs, TimingManager, TimingSettings, TimingStatus};
 use crate::io::midi::{self, MidiPortInfo};
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn timing_status(timing: State<TimingManager>) -> TimingStatus {
     timing.status()
 }

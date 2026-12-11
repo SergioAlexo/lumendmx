@@ -21,6 +21,13 @@ use tauri::Manager;
 
 const AUTOSAVE_INTERVAL: Duration = Duration::from_secs(60);
 
+/// Shows shipped with the app, copied to Documents\LumenDMX\Shows on first
+/// run. The last one opens on first launch.
+const DEFAULT_SHOWS: &[(&str, &str)] = &[
+    ("Untitled Show.lumen", include_str!("../default-shows/Untitled Show.lumen")),
+    ("Untitled Show_redone.lumen", include_str!("../default-shows/Untitled Show_redone.lumen")),
+];
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -50,6 +57,9 @@ pub fn run() {
             // After the engine and outputs: loading the last session
             // configures universes and hands the engine its patch.
             let store = data_dir.clone().map(ShowStore::new);
+            if let (Some(store), Ok(docs)) = (&store, app.path().document_dir()) {
+                store.install_default_shows(&docs.join("LumenDMX").join("Shows"), DEFAULT_SHOWS);
+            }
             let sink = AppSink { app: app.handle().clone(), engine: engine.clone() };
             let show = Arc::new(ShowService::new(Box::new(sink), store));
             app.manage(show.clone());
